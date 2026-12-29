@@ -1,6 +1,3 @@
-# Distributor-Outlet-Sales--MT-NT-GT-Sales-Channel--Offline_Sales_Report-
-Live, password-protected Sales Analytics &amp; Demand Forecasting Web App built with Google Apps Script, Google Sheets (as a real-time database), Chart.js, and SheetJS.
-
 # Offline Sales Live Analytics Dashboard (Google Sheets + Apps Script)
 
 A full-stack, serverless **Business Intelligence & Sales Analytics Web App** built with **Google Apps Script**, **Google Sheets (as a live database)**, **HTML5/CSS3**, **Chart.js**, and **SheetJS**.
@@ -48,12 +45,12 @@ Originally built for **Alpino Health Foods' Offline Sales Team**, this solution 
 ## 🔄 How It Works (Architecture & Data Flow)
 
 ```mermaid
-flowchart LR
-    A["Sales Officers<br/>(Enter Daily Sales)"] -->|"Update Rows"| B["Google Sheet: SalesData<br/>(15-Column Live Database)"]
-    B -->|"Read & Normalize<br/>(Header Map, Dates, Channels)"| C["Google Apps Script<br/>(Code.gs Backend)"]
-    C -->|"Password Check<br/>(ScriptProperties)"| D["Web App UI<br/>(Dashboard.html)"]
-    D -->|"9 Analytics Views, Filters,<br/>India Map, Forecast & Exports"| E["Management, Owners &<br/>Sales Team (Any Device)"]
-    E -->|"Click 'Refresh Data'"| C
+flowchart TD
+    A["Sales Officers (Enter Daily Sales)"] -->|Update Rows| B["Google Sheet: SalesData (15-Column Live Database)"]
+    B -->|Read, Normalize Headers and Parse Dates| C["Google Apps Script (Code.gs Backend)"]
+    C -->|Verify Password via ScriptProperties| D["Web App UI (Dashboard.html)"]
+    D -->|9 Views, Filters, India Map, Forecast and Exports| E["Management, Owners and Sales Team (Any Device)"]
+    E -->|Click Refresh Data| C
 ```
 
 ---
@@ -163,4 +160,3 @@ Create a Google Sheet with a tab named **`SalesData`** (or update the sheet GID 
 ├── Dashboard.html     # Frontend SPA (9 analytics views, India SVG map, forecast engine, Excel/Snapshot export)
 └── README.md          # Project documentation, architecture diagram & universal setup guide
 ```
-
